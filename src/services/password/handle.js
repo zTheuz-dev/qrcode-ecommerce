@@ -1,3 +1,4 @@
+import { randomInt } from "node:crypto";
 import permittedCharacters from "./utils/permitted-characters.js";
 
 async function handle() {
@@ -8,7 +9,9 @@ async function handle() {
   characters = await permittedCharacters();
 
   for (let i = 0; i < passwordLength; i++) {
-    const index = Math.floor(Math.random() * characters.length);
+    // randomInt usa um gerador criptográfico; Math.random é previsível
+    // e não deve ser usado para gerar senhas
+    const index = randomInt(characters.length);
     password += characters[index];
   }
 

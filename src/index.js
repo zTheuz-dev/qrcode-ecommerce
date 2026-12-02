@@ -13,7 +13,6 @@ async function main() {
             return;
         }
 
-        // AJUSTE AQUI: Coloque aspas no "1" e no "2"
         if (choose.select === "1") {
             await createQRCode();
         }
